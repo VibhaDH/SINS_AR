@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://unpkg.com/html5-qrcode" defer></script>
+<title>MMIT CampusFlow</title>
+
+<style>
+:root{
+    --primary:#00c6ff;
+    --secondary:#0072ff;
+    --card:rgba(0,0,0,0.6);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    color:white;
+    scroll-behavior:smooth;
+
+    /* YOUR IMAGE AS BACKGROUND */
+    background:url('mmit.webp') no-repeat center center;
+    background-size:cover;
+    background-attachment:fixed;
+}
+
+/* DARK OVERLAY FOR READABILITY */
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,128,128,0.65);
+    z-index:-1;
+}
+
+/* NAVBAR */
+.navbar{
+    position:fixed;
+    width:100%;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+.logo{font-weight:bold;font-size:20px;}
+
+.nav-links a{
+    margin:0 10px;
+    color:white;
+    text-decoration:none;
+    cursor:pointer;
+}
+
+/* SECTIONS */
+.section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:100px 20px;
+}
+
+/* HERO */
+.hero h1{font-size:50px;}
+.hero p{opacity:0.8;margin:15px 0;}
+
+/* BUTTON */
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    margin:10px;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:white;
+    cursor:pointer;
+}
+
+/* CARD GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    width:90%;
+    max-width:1000px;
+    margin-top:30px;
+}
+
+.card{
+    background:var(--card);
+    padding:20px;
+    border-radius:15px;
+    backdrop-filter:blur(10px);
+}
+
+/* SELECT */
+select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:8px;
+    border:none;
+    background:white;
+    color:black;
+}
+
+/* BACK */
+.back{
+    background:transparent;
+    border:1px solid white;
+}
+  
+ /* QUOTE BOX */
+.quote-box{
+    margin-top:10px;
+    font-style:italic;
+    font-size:18px;
+    opacity:0.9;
+    max-width:600px;
+    transition:0.5s;
+}
+
+/* FADE ANIMATION */
+.fade{
+    opacity:0;
+    transform:translateY(0px);
+}
+  
+/* SCAN LINE ANIMATION */
+.scan-line{
+    position:absolute;
+    width:100%;
+    height:3px;
+    background:#00ffcc;
+    top:0;
+    animation:scan 2s linear infinite;
+}
+
+@keyframes scan{
+    0%{top:0;}
+    50%{top:100%;}
+    100%{top:0;}
+}
+  
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">MMIT CampusFlow</div>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About MMIT</a>
+        <a href="#ar">AR Tech</a>
+        <a href="#nav">Navigation</a>
+    </div>
+</div>
+
+<!-- HOME -->
+<section class="section hero" id="home">
+    <h1>MMIT CampusFlow</h1>
+    <p>Smart Indoor Navigation System Powered by AR</p>
+    <div class="quote-box">
+    <p id="quoteText">Navigation made smarter with Augmented Reality.</p>
+</div>
+    <button onclick="document.getElementById('navigate').scrollIntoView()">Get Started</button>
+</section>
+
+<!-- ABOUT MMIT -->
+<section class="section" id="about">
+    <h2>About MMIT</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>🏫 Institute</h3>
+            <p>Marathwada Mitra Mandal's Institute of Technology (MMIT) is a leading engineering college focused on innovation and practical learning.</p>
+        </div>
+        <div class="card">
+            <h3>🎓 Departments</h3>
+            <p>Offers multiple departments including Computer, Civil, Mechanical, AI & DS, Mechatronics, and Robotics & AI.</p>
+        </div>
+        <div class="card">
+            <h3>🌐 Campus</h3>
+            <p>A large campus with advanced labs, library, hostels, and facilities requiring efficient navigation.</p>
+        </div>
+    </div>
+</section>
+
+<!-- AR SECTION -->
+<section class="section" id="ar">
+    <h2>About Augmented Reality</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>💎 What is AR?</h3>
+            <p>Augmented Reality overlays digital information onto the real world using cameras and sensors.</p>
+        </div>
+        <div class="card">
+            <h3>📚 How It Works?</h3>
+            <p>Using smartphone cameras, AR detects markers and displays navigation arrows in real-time.</p>
+        </div>
+        <div class="card">
+            <h3>🎯 Benefits</h3>
+            <p>Improves navigation accuracy, user experience, and helps new visitors easily explore campus.</p>
+        </div>
+    </div>
+</section>
+
+<!-- NAVIGATION SYSTEM -->
+<section class="section" id="nav">
+    <h2>How Navigation Works?</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>📍 Step 1</h3>
+            <p>Select your destination in the system.</p>
+        </div>
+        <div class="card">
+            <h3>📷 Step 2</h3>
+            <p>Scan nearest QR code placed around campus.</p>
+        </div>
+        <div class="card">
+            <h3>🧭 Step 3</h3>
+            <p>Follow AR arrows to reach your destination.</p>
+        </div>
+    </div>
+</section>
+
+<!-- DESTINATION -->
+<section class="section" id="navigate">
+    <h2>Select Destination</h2>
+
+    <div class="card" style="width:90%;max-width:400px;">
+        <select id="mainDestination" onchange="updateDropdown()">
+            <option value="">-- Choose Location --</option>
+            <option>Computer Department</option>
+            <option>Civil Department</option>
+            <option>AI & DS Department</option>
+            <option>Mechanical Department</option>
+            <option>Mechatronics Department</option>
+            <option>RoAI Department</option>
+            <option>Office</option>
+            <option>Central Library</option>
+            <option>Reading Room</option>
+            <option>Canteen</option>
+            <option>Hexagon</option>
+            <option>Girls Hostel</option>
+            <option>Boys Hostel</option>
+        </select>
+
+        <select id="subDestination" style="display:none;"></select>
+
+        <button onclick="startScan()">Proceed to Scan</button>
+    </div>
+</section>
+
+<script>
+function updateDropdown(){
+    let main=document.getElementById("mainDestination").value;
+    let sub=document.getElementById("subDestination");
+
+    sub.style.display="none";
+    sub.innerHTML="";
+
+    if(main==="Computer Department"){
+        sub.style.display="block";
+        let options=[
+            "E101","E102","E103","E104",
+            "C101","C102","C103","C104","C105","C106",
+            "C107 (HOD Cabin)",
+            "C108","C109","C110","C111"
+        ];
+        options.forEach(o=>{
+            let opt=document.createElement("option");
+            opt.text=o;
+            sub.add(opt);
+        });
+    }
+    else if(
+        main==="Civil Department" ||
+        main==="AI & DS Department" ||
+        main==="Mechanical Department" ||
+        main==="Mechatronics Department" ||
+        main==="RoAI Department"
+    ){
+        sub.style.display="block";
+        ["HOD Cabin","Classroom","Lab"].forEach(o=>{
+            let opt=document.createElement("option");
+            opt.text=o;
+            sub.add(opt);
+        });
+    }
+}
+
+let qrScanner;
+
+async function startScan(){
+
+    document.getElementById("scannerModal").style.display = "block";
+
+    try{
+        // 🔥 Ask camera permission explicitly
+        await navigator.mediaDevices.getUserMedia({ video: true });
+
+        qrScanner = new Html5Qrcode("qr-reader");
+
+        qrScanner.start(
+            { facingMode: "environment" }, // back camera
+            {
+                fps: 10,
+                qrbox: { width: 250, height: 250 }
+            },
+            (decodedText) => {
+                document.getElementById("scanResult").innerText =
+                    "Scanned Location: " + decodedText;
+
+                // Stop scanner safely
+                qrScanner.stop().then(()=>{
+                    qrScanner.clear();
+                });
+
+                // Open AR view
+                setTimeout(() => {
+                    document.getElementById("scannerModal").style.display = "none";
+                    document.getElementById("arView").style.display = "block";
+                }, 800);
+            },
+            (error) => {
+                // optional: console.log(error);
+            }
+        );
+
+    }catch(err){
+        alert("Camera access denied or not available. Please allow camera permission.");
+        closeScanner();
+    }
+}
+
+function closeScanner(){
+    document.getElementById("scannerModal").style.display = "none";
+
+    if(qrScanner){
+        qrScanner.stop().then(()=>{
+            qrScanner.clear();
+        }).catch(()=>{});
+    }
+}
+
+function closeAR(){
+    document.getElementById("arView").style.display = "none";
+}
+
+// QUOTES
+const quotes = [
+    "Navigation made smarter with Augmented Reality.",
+    "Find your way with intelligent AR guidance.",
+    "Transforming campus navigation into an immersive experience.",
+    "Explore spaces effortlessly with real-time AR directions.",
+    "Where technology meets navigation.",
+    "Guiding you step-by-step with smart AR visuals."
+];
+
+let i = 0;
+
+setInterval(()=>{
+    const quote = document.getElementById("quoteText");
+
+    quote.classList.add("fade");
+
+    setTimeout(()=>{
+        i = (i + 1) % quotes.length;
+        quote.innerText = quotes[i];
+        quote.classList.remove("fade");
+    },500);
+
+},3000);
+</script>
+  
+<!-- QR SCANNER MODAL -->
+<div id="scannerModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:black; z-index:2000;">
+
+    <!-- Close Button -->
+    <button onclick="closeScanner()" style="position:absolute; top:20px; right:20px; z-index:2100;">Close</button>
+
+    <!-- Scanner Box -->
+    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:300px; height:300px; border:3px solid #00c6ff; border-radius:10px; overflow:hidden;">
+
+        <!-- QR Camera -->
+        <div id="qr-reader" style="width:100%; height:100%;"></div>
+
+        <!-- SCANNING LINE -->
+        <div class="scan-line"></div>
+
+    </div>
+
+    <!-- Result -->
+    <p id="scanResult" style="position:absolute; bottom:50px; width:100%; text-align:center;"></p>
+</div>
+  
+ <!-- AR VIEW MODAL -->
+<div id="arView" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; z-index:3000; background:black;">
+
+    <!-- Back Button -->
+    <button onclick="closeAR()" style="position:absolute; top:20px; left:20px; z-index:3100;">
+        ← Back
+    </button>
+
+    <!-- WEB AR IFRAME -->
+    <iframe 
+        src="https://mywebar.com/pi/887375"
+        frameborder="0"
+        scrolling="yes"
+        style="width:100%; height:100%;"
+        allow="camera;gyroscope;accelerometer;magnetometer;xr-spatial-tracking;microphone;">
+    </iframe>
+
+</div>
+
+</body>
+</html>
